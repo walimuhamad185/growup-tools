@@ -3,101 +3,669 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GrowUp Tools - Free Online Utility Tools</title>
+  <meta name="description" content="GrowUp Tools Pro: Fast client-side security, developer, text, color, and utility tools — password generator, JWT decoder, regex tester, JSON formatter, hash generator, QR code generator, and more." />
+  <title>GrowUp Tools Pro — High-Speed Utility & Developer Suite</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, Arial, sans-serif; }
-    body { margin: 0; background: #f4f6f9; color: #222; }
-    header { background: #1e293b; color: #fff; text-align: center; padding: 20px; }
-    .container { max-width: 900px; margin: 20px auto; padding: 0 15px; }
-    .ad-box { background: #e2e8f0; border: 1px dashed #94a3b8; text-align: center; padding: 15px; margin: 15px 0; color: #475569; font-size: 13px; border-radius: 6px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .card { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-    .card h2 { margin-top: 0; font-size: 18px; color: #0f172a; }
-    input, textarea, button { width: 100%; padding: 10px; margin-top: 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 14px; }
-    button { background: #2563eb; color: #fff; border: none; cursor: pointer; font-weight: 600; }
-    button:hover { background: #1d4ed8; }
-    .result { margin-top: 10px; font-weight: 600; color: #0f172a; word-break: break-all; }
-    #qrImg { margin-top: 10px; max-width: 160px; display: none; }
-    footer { text-align: center; padding: 20px; color: #64748b; font-size: 13px; }
+    :root {
+      --bg: #060a12;
+      --card: #0e1626;
+      --card-2: #152036;
+      --border: #233252;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --ok: #10b981;
+      --err: #f87171;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.45; }
+    header {
+      background: radial-gradient(circle at top, #1d4ed838 0%, var(--bg) 72%);
+      padding: 28px 16px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 14px; }
+    .head-center { text-align: center; }
+    .pill {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: #3b82f61f; border: 1px solid #3b82f655; color: #93c5fd;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.4px;
+    }
+    h1 { margin: 10px 0 6px; font-size: clamp(24px, 4vw, 36px); color: #fff; }
+    .sub { margin: 0 auto 18px; max-width: 660px; color: var(--muted); font-size: 14px; }
+    .search-wrap { max-width: 560px; margin: 0 auto 14px; }
+    #searchBox {
+      width: 100%; padding: 12px 15px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card); color: #fff; font-size: 14.5px; outline: none;
+    }
+    #searchBox:focus { border-color: var(--primary); }
+    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .tab {
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      padding: 7px 13px; border-radius: 8px; cursor: pointer; font-size: 12.5px; font-weight: 600;
+    }
+    .tab.active, .tab:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .recent-bar {
+      display: none; align-items: center; flex-wrap: wrap; gap: 8px;
+      margin-top: 14px; padding: 10px 12px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border); font-size: 12px; color: var(--muted);
+    }
+    .recent-chip {
+      background: var(--card-2); color: #cbd5e1; border: 1px solid var(--border);
+      padding: 3px 9px; border-radius: 6px; font-size: 11.5px;
+    }
+    .ad-slot {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; margin: 16px 0; text-align: center;
+      display: flex; justify-content: center; align-items: center; min-height: 60px; overflow: hidden;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 15px; }
+    .tool {
+      background: var(--card); border: 1px solid var(--border); border-radius: 13px;
+      padding: 17px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .tool:hover { border-color: #3b82f675; }
+    .tool-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .tool h2 { margin: 0; font-size: 16.5px; color: #fff; }
+    .badge {
+      font-size: 11px; padding: 2px 8px; border-radius: 6px;
+      background: var(--card-2); color: #93c5fd; border: 1px solid var(--border); white-space: nowrap;
+    }
+    .tool p { margin: 6px 0 10px; color: var(--muted); font-size: 12.5px; }
+    input, textarea, select, button {
+      width: 100%; padding: 9px 10px; margin-top: 6px;
+      border-radius: 8px; border: 1px solid var(--border); font-size: 13px;
+    }
+    input, textarea, select { background: var(--bg); color: #f1f5f9; outline: none; }
+    input:focus, textarea:focus, select:focus { border-color: var(--primary); }
+    button { background: var(--primary); color: #fff; border: none; font-weight: 600; cursor: pointer; }
+    button:hover { background: var(--primary-hover); }
+    .row { display: flex; gap: 8px; }
+    .btn-alt { background: var(--card-2); border: 1px solid var(--border); color: var(--text); }
+    .btn-alt:hover { background: #1e2d4a; }
+    .out {
+      margin-top: 9px; padding: 9px 10px; border-radius: 8px;
+      background: var(--bg); border: 1px solid #1b2842; color: #7dd3fc;
+      font-size: 12.5px; min-height: 36px; max-height: 145px; overflow-y: auto;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .out.err { color: var(--err); }
+    .color-preview {
+      margin-top: 8px; height: 34px; border-radius: 8px;
+      border: 1px solid var(--border); background: #3b82f6;
+    }
+    #qrImg {
+      display: none; margin: 10px auto 0; max-width: 170px;
+      background: #fff; padding: 6px; border-radius: 9px;
+    }
+    #toast {
+      position: fixed; bottom: 18px; right: 18px; z-index: 999;
+      background: var(--ok); color: #052e16; font-weight: 700;
+      padding: 9px 14px; border-radius: 8px; font-size: 12.5px;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    #toast.show { opacity: 1; }
+    footer {
+      text-align: center; padding: 22px 14px; margin-top: 28px;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 12.5px;
+    }
   </style>
 </head>
 <body>
   <header>
-    <h1>GrowUp Tools</h1>
-    <p>100% Free Online Tools — Fast & Simple</p>
-  </header>
-
-  <div class="container">
-    <!-- TOP AD SLOT: Adsterra/Monetag banner code yahan paste karein -->
-    <div class="ad-box" id="ad-top">Ad Space (Top Banner)</div>
-
-    <div class="grid">
-      <!-- 1. Password Generator -->
-      <div class="card">
-        <h2>Password Generator</h2>
-        <input type="number" id="pwLen" value="14" min="6" max="40" />
-        <button onclick="genPassword()">Generate Password</button>
-        <div class="result" id="pwOut"></div>
+    <div class="wrap head-center">
+      <span class="pill">GROWUP TOOLS PRO • FAST & PRIVATE</span>
+      <h1>All-in-One Utility & Developer Suite</h1>
+      <p class="sub">14 reliable browser-based tools with instant copy, smart search (press <kbd>/</kbd>), and zero server uploads.</p>
+      <div class="search-wrap">
+        <input type="text" id="searchBox" placeholder="Search 14 tools (password, jwt, regex, json, hash, qr, color, slug...)" oninput="filterAll()" />
       </div>
-
-      <!-- 2. Word & Character Counter -->
-      <div class="card">
-        <h2>Word Counter</h2>
-        <textarea id="wcInput" rows="4" placeholder="Paste your text here..." oninput="countWords()"></textarea>
-        <div class="result" id="wcOut">Words: 0 | Characters: 0</div>
-      </div>
-
-      <!-- 3. QR Code Generator -->
-      <div class="card">
-        <h2>QR Code Generator</h2>
-        <input type="text" id="qrText" placeholder="Enter URL or text..." />
-        <button onclick="genQR()">Generate QR</button>
-        <img id="qrImg" alt="QR Code" />
-      </div>
-
-      <!-- 4. Text to Speech -->
-      <div class="card">
-        <h2>Text to Speech</h2>
-        <textarea id="ttsInput" rows="4" placeholder="Enter text to listen..."></textarea>
-        <button onclick="speakText()">Speak</button>
+      <div class="tabs" id="tabsBar">
+        <button class="tab active" data-cat="all" onclick="pickCat('all', this)">All (14)</button>
+        <button class="tab" data-cat="sec" onclick="pickCat('sec', this)">Security</button>
+        <button class="tab" data-cat="dev" onclick="pickCat('dev', this)">Developer</button>
+        <button class="tab" data-cat="text" onclick="pickCat('text', this)">Text & Web</button>
+        <button class="tab" data-cat="util" onclick="pickCat('util', this)">Daily Utility</button>
       </div>
     </div>
+  </header>
 
-    <!-- BOTTOM AD SLOT: Adsterra/Monetag banner code yahan paste karein -->
-    <div class="ad-box" id="ad-bottom">Ad Space (Bottom Banner)</div>
+  <main class="wrap">
+    <div class="recent-bar" id="recentBar">
+      <span>Recent:</span>
+      <div id="recentChips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+    </div>
+
+    <!-- TOP AD SLOT: Native Banner -->
+    <div class="ad-slot" id="ad-top">
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d18afd7dcae1b62dafc977ae0f039dd5"></script>
+      <div id="container-d18afd7dcae1b62dafc977ae0f039dd5"></div>
+    </div>
+
+    <div class="grid" id="grid">
+      <!-- 1. Password Generator -->
+      <section class="tool" data-cat="sec" data-k="password random strong security">
+        <div>
+          <div class="tool-top"><h2>Password Generator</h2><span class="badge">Security</span></div>
+          <p>Generate strong random passwords safely in your browser.</p>
+          <input type="number" id="pwLen" value="18" min="6" max="64" />
+        </div>
+        <div>
+          <div class="row">
+            <button onclick="genPw()">Generate</button>
+            <button class="btn-alt" onclick="copyOut('pwOut')">Copy</button>
+          </div>
+          <div class="out" id="pwOut"></div>
+        </div>
+      </section>
+
+      <!-- 2. UUID Generator -->
+      <section class="tool" data-cat="sec" data-k="uuid guid unique id">
+        <div>
+          <div class="tool-top"><h2>UUID v4 Generator</h2><span class="badge">Security</span></div>
+          <p>Generate one or multiple unique UUID v4 strings.</p>
+          <input type="number" id="uuidQty" value="3" min="1" max="25" />
+        </div>
+        <div>
+          <div class="row">
+            <button onclick="genUuid()">Generate</button>
+            <button class="btn-alt" onclick="copyOut('uuidOut')">Copy</button>
+          </div>
+          <div class="out" id="uuidOut"></div>
+        </div>
+      </section>
+
+      <!-- 3. Hash Generator -->
+      <section class="tool" data-cat="sec" data-k="sha256 sha512 sha1 hash checksum">
+        <div>
+          <div class="tool-top"><h2>Hash Generator</h2><span class="badge">Security</span></div>
+          <p>Compute SHA-1, SHA-256, or SHA-512 hash digests.</p>
+          <select id="hashType">
+            <option value="SHA-256">SHA-256</option>
+            <option value="SHA-512">SHA-512</option>
+            <option value="SHA-1">SHA-1</option>
+          </select>
+          <input type="text" id="hashText" placeholder="Enter text to hash..." />
+        </div>
+        <div>
+          <div class="row">
+            <button onclick="genHash()">Hash</button>
+            <button class="btn-alt" onclick="copyOut('hashOut')">Copy</button>
+          </div>
+          <div class="out" id="hashOut"></div>
+        </div>
+      </section>
+
+      <!-- 4. JWT Decoder -->
+      <section class="tool" data-cat="dev" data-k="jwt token decode header payload">
+        <div>
+          <div class="tool-top"><h2>JWT Decoder</h2><span class="badge">Dev</span></div>
+          <p>Decode JWT header and payload JSON safely.</p>
+          <textarea id="jwtText" rows="3" placeholder="Paste JWT token..."></textarea>
+        </div>
+        <div>
+          <div class="row">
+            <button onclick="decJwt()">Decode</button>
+            <button class="btn-alt" onclick="copyOut('jwtOut')">Copy</button>
+          </div>
+          <div class="out" id="jwtOut"></div>
+        </div>
+      </section>
+
+      <!-- 5. JSON Formatter -->
+      <section class="tool" data-cat="dev" data-k="json format beautify minify validate">
+        <div>
+          <div class="tool-top"><h2>JSON Formatter</h2><span class="badge">Dev</span></div>
+          <p>Validate, beautify, or minify JSON payloads.</p>
+          <textarea id="jsonText" rows="3" placeholder='{"site":"growup.dpdns.org","ok":true}'></textarea>
+        </div>
+        <div>
+          <div class="row">
+            <button onclick="fmtJson(2)">Beautify</button>
+            <button class="btn-alt" onclick="fmtJson(0)">Minify</button>
+            <button class="btn-alt" onclick="copyOut('jsonOut')">Copy</button>
+          </div>
+          <div class="out" id="jsonOut"></div>
+        </div>
+      </section>
+
+      <!-- 6. Regex Tester -->
+      <section class="tool" data-cat="dev" data-k="regex pattern match expression test">
+        <div>
+          <div class="tool-top"><h2>Regex Tester</h2><span class="badge">Dev</span></div>
+          <p>Test regular expressions and view matched strings.</p>
+          <input type="text" id="rxPat" placeholder="Regex pattern e.g. \b[A-Z]{2,}\b" />
+          <input type="text" id="rxFlg" value="g" placeholder="Flags (g, i, m)" />
+          <textarea id="rxSrc" rows="2" placeholder="Target text..."></textarea>
+        </div>
+        <div>
+          <button onclick="runRx()">Test Regex</button>
+          <div class="out" id="rxOut"></div>
+        </div>
+      </section>
+
+      <!-- 7. Base64 Tool -->
+      <section class="tool" data-cat="dev" data-k="base64 encode decode">
+        <div>
+          <div class="tool-top"><h2>Base64 Encode / Decode</h2><span class="badge">Dev</span></div>
+          <p>Convert text to and from Base64 cleanly.</p>
+          <textarea id="b64Src" rows="3" placeholder="Enter text or Base64..."></textarea>
+        </div>
+        <div>
+          <div class="row">
+            <button onclick="runB64(true)">Encode</button>
+            <button class="btn-alt" onclick="runB64(false)">Decode</button>
+          </div>
+          <div class="out" id="b64Out"></div>
+        </div>
+      </section>
+
+      <!-- 8. URL Encode / Decode -->
+      <section class="tool" data-cat="text" data-k="url encode decode link query">
+        <div>
+          <div class="tool-top"><h2>URL Encoder / Decoder</h2><span class="badge">Text & Web</span></div>
+          <p>Encode or decode URLs and query strings.</p>
+          <input type="text" id="urlSrc" placeholder="https://example.com/?text=hello world" />
+        </div>
+        <div>
+          <div class="row">
+            <button onclick="runUrl(true)">Encode</button>
+            <button class="btn-alt" onclick="runUrl(false)">Decode</button>
+          </div>
+          <div class="out" id="urlOut"></div>
+        </div>
+      </section>
+
+      <!-- 9. Text Counter -->
+      <section class="tool" data-cat="text" data-k="word character line counter reading time">
+        <div>
+          <div class="tool-top"><h2>Word & Char Counter</h2><span class="badge">Text & Web</span></div>
+          <p>Count words, characters, lines, and read time.</p>
+          <textarea id="cntSrc" rows="3" placeholder="Paste text here..." oninput="runCnt()"></textarea>
+        </div>
+        <div>
+          <div class="out" id="cntOut">Words: 0 | Chars: 0 | Lines: 0 | ~0 min</div>
+        </div>
+      </section>
+
+      <!-- 10. Case Converter -->
+      <section class="tool" data-cat="text" data-k="uppercase lowercase title case text">
+        <div>
+          <div class="tool-top"><h2>Case Converter</h2><span class="badge">Text & Web</span></div>
+          <p>Switch text between UPPERCASE, lowercase, and Title Case.</p>
+          <textarea id="csSrc" rows="2" placeholder="Enter text..."></textarea>
+        </div>
+        <div>
+          <div class="row">
+            <button onclick="runCase('u')">UPPER</button>
+            <button class="btn-alt" onclick="runCase('l')">lower</button>
+            <button class="btn-alt" onclick="runCase('t')">Title</button>
+          </div>
+          <div class="out" id="csOut"></div>
+        </div>
+      </section>
+
+      <!-- 11. Slug Generator -->
+      <section class="tool" data-cat="text" data-k="slug seo url friendly title">
+        <div>
+          <div class="tool-top"><h2>URL Slug Generator</h2><span class="badge">Text & Web</span></div>
+          <p>Turn titles into clean SEO-friendly URL slugs.</p>
+          <input type="text" id="slugSrc" placeholder="Best Free Online Tools 2026!" oninput="runSlug()" />
+        </div>
+        <div>
+          <div class="row">
+            <button onclick="runSlug()">Make Slug</button>
+            <button class="btn-alt" onclick="copyOut('slugOut')">Copy</button>
+          </div>
+          <div class="out" id="slugOut"></div>
+        </div>
+      </section>
+
+      <!-- 12. Color Converter -->
+      <section class="tool" data-cat="util" data-k="color hex rgb converter picker">
+        <div>
+          <div class="tool-top"><h2>Color HEX / RGB</h2><span class="badge">Utility</span></div>
+          <p>Pick a color or enter HEX (#3b82f6) to get RGB.</p>
+          <input type="color" id="colPick" value="#3b82f6" onchange="syncCol(this.value)" />
+          <input type="text" id="colHex" value="#3b82f6" oninput="syncCol(this.value)" />
+          <div class="color-preview" id="colBox"></div>
+        </div>
+        <div>
+          <div class="out" id="colOut">HEX: #3B82F6 | RGB: rgb(59, 130, 246)</div>
+        </div>
+      </section>
+
+      <!-- 13. QR Code Generator -->
+      <section class="tool" data-cat="util" data-k="qr code generator link wifi text">
+        <div>
+          <div class="tool-top"><h2>QR Code Generator</h2><span class="badge">Utility</span></div>
+          <p>Create a QR code for any link or short text.</p>
+          <input type="text" id="qrSrc" placeholder="https://growup.dpdns.org" />
+        </div>
+        <div>
+          <button onclick="runQr()">Generate QR</button>
+          <img id="qrImg" alt="QR Code" />
+        </div>
+      </section>
+
+      <!-- 14. Text to Speech -->
+      <section class="tool" data-cat="util" data-k="text to speech voice reader audio">
+        <div>
+          <div class="tool-top"><h2>Text to Speech</h2><span class="badge">Utility</span></div>
+          <p>Listen to any text using browser voice synthesis.</p>
+          <textarea id="ttsSrc" rows="3" placeholder="Enter text to read aloud..."></textarea>
+        </div>
+        <div>
+          <div class="row">
+            <button onclick="runTts()">Speak</button>
+            <button class="btn-alt" onclick="stopTts()">Stop</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- BOTTOM AD SLOT: Responsive 728x90 (Desktop) / 320x50 (Mobile) -->
+    <div class="ad-slot" id="ad-bottom">
+      <script>
+        if (window.innerWidth >= 768) {
+          atOptions = {
+            'key' : '2d855b4947607c7c79ee6c0bd0fd9129',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+          };
+          document.write('<scr' + 'ipt data-cfasync="false" src="https://bauval.org/22/2d855b4947607c7c79ee6c0bd0fd9129"></scr' + 'ipt>');
+        } else {
+          atOptions = {
+            'key' : '84373a174b187c2c4fb4676d8c8f8749',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+          };
+          document.write('<scr' + 'ipt data-cfasync="false" src="https://bauval.org/22/84373a174b187c2c4fb4676d8c8f8749"></scr' + 'ipt>');
+        }
+      </script>
+    </div>
+  </main>
+
+  <div id="toast">Copied!</div>
+
+  <!-- SOCIAL BAR AD SLOT -->
+  <div id="ad-social">
+    <script data-cfasync="false" src="https://bauval.org/14/12478eea268287765b0cf35932c7d05f"></script>
   </div>
 
-  <footer>© 2026 GrowUp Tools | growup.dpdns.org</footer>
+  <footer>GrowUp Tools Pro • growup.dpdns.org • Fast Browser Utilities</footer>
 
   <script>
-    function genPassword() {
-      const len = parseInt(document.getElementById('pwLen').value) || 12;
-      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
-      let pw = '';
-      for (let i = 0; i < len; i++) pw += chars.charAt(Math.floor(Math.random() * chars.length));
-      document.getElementById('pwOut').textContent = pw;
+    let curCat = 'all';
+    const recent = [];
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        document.getElementById('searchBox').focus();
+      }
+    });
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 1500);
     }
 
-    function countWords() {
-      const txt = document.getElementById('wcInput').value.trim();
-      const words = txt ? txt.split(/\s+/).length : 0;
-      const chars = document.getElementById('wcInput').value.length;
-      document.getElementById('wcOut').textContent = `Words: ${words} | Characters: ${chars}`;
+    function markRecent(name) {
+      const idx = recent.indexOf(name);
+      if (idx !== -1) recent.splice(idx, 1);
+      recent.unshift(name);
+      if (recent.length > 5) recent.pop();
+      const bar = document.getElementById('recentBar');
+      const chips = document.getElementById('recentChips');
+      bar.style.display = 'flex';
+      chips.innerHTML = recent.map(n => `<span class="recent-chip">${n}</span>`).join('');
     }
 
-    function genQR() {
-      const text = encodeURIComponent(document.getElementById('qrText').value.trim());
-      if (!text) return;
+    function setOut(id, text, isErr = false) {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.classList.toggle('err', isErr);
+    }
+
+    function copyOut(id) {
+      const txt = document.getElementById(id).textContent.trim();
+      if (!txt || document.getElementById(id).classList.contains('err')) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => toast('Copied!')).catch(() => fallbackCopy(txt));
+      } else {
+        fallbackCopy(txt);
+      }
+    }
+
+    function fallbackCopy(txt) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      toast('Copied!');
+    }
+
+    function pickCat(cat, btn) {
+      curCat = cat;
+      document.querySelectorAll('#tabsBar .tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterAll();
+    }
+
+    function filterAll() {
+      const q = document.getElementById('searchBox').value.toLowerCase().trim();
+      document.querySelectorAll('#grid .tool').forEach(card => {
+        const okCat = curCat === 'all' || card.dataset.cat === curCat;
+        const hay = (card.dataset.k + ' ' + card.innerText).toLowerCase();
+        const okQ = !q || hay.includes(q);
+        card.style.display = (okCat && okQ) ? 'flex' : 'none';
+      });
+    }
+
+    function genPw() {
+      try {
+        const len = Math.min(64, Math.max(6, parseInt(document.getElementById('pwLen').value, 10) || 18));
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*()-_=+';
+        const buf = new Uint32Array(len);
+        crypto.getRandomValues(buf);
+        const pw = Array.from(buf, n => chars[n % chars.length]).join('');
+        setOut('pwOut', pw);
+        markRecent('Password');
+      } catch (e) {
+        setOut('pwOut', 'Could not generate password.', true);
+      }
+    }
+
+    function genUuid() {
+      try {
+        const qty = Math.min(25, Math.max(1, parseInt(document.getElementById('uuidQty').value, 10) || 1));
+        const out = [];
+        for (let i = 0; i < qty; i++) {
+          if (crypto && typeof crypto.randomUUID === 'function') {
+            out.push(crypto.randomUUID());
+          } else {
+            out.push('xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+              const r = (Math.random() * 16) | 0;
+              const v = c === 'x' ? r : ((r & 3) | 8);
+              return v.toString(16);
+            }));
+          }
+        }
+        setOut('uuidOut', out.join('\n'));
+        markRecent('UUID');
+      } catch (e) {
+        setOut('uuidOut', 'Error generating UUID.', true);
+      }
+    }
+
+    async function genHash() {
+      try {
+        const algo = document.getElementById('hashType').value;
+        const val = document.getElementById('hashText').value;
+        if (!crypto || !crypto.subtle) throw new Error('Web Crypto unavailable');
+        const digest = await crypto.subtle.digest(algo, new TextEncoder().encode(val));
+        const hex = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+        setOut('hashOut', hex);
+        markRecent(algo);
+      } catch (e) {
+        setOut('hashOut', 'Hash error: ' + e.message, true);
+      }
+    }
+
+    function decJwt() {
+      try {
+        const raw = document.getElementById('jwtText').value.trim();
+        const parts = raw.split('.');
+        if (parts.length < 2) throw new Error('Token must have header and payload');
+        const b64Decode = (s) => {
+          const norm = s.replace(/-/g, '+').replace(/_/g, '/');
+          const pad = norm + '='.repeat((4 - (norm.length % 4)) % 4);
+          return JSON.parse(atob(pad));
+        };
+        const res = { header: b64Decode(parts[0]), payload: b64Decode(parts[1]) };
+        setOut('jwtOut', JSON.stringify(res, null, 2));
+        markRecent('JWT');
+      } catch (e) {
+        setOut('jwtOut', 'Invalid JWT: ' + e.message, true);
+      }
+    }
+
+    function fmtJson(indent) {
+      try {
+        const parsed = JSON.parse(document.getElementById('jsonText').value);
+        setOut('jsonOut', JSON.stringify(parsed, null, indent));
+        markRecent('JSON');
+      } catch (e) {
+        setOut('jsonOut', 'Invalid JSON: ' + e.message, true);
+      }
+    }
+
+    function runRx() {
+      try {
+        const pat = document.getElementById('rxPat').value;
+        if (!pat) throw new Error('Enter a pattern');
+        const rawFlags = document.getElementById('rxFlg').value.replace(/[^gimsuy]/g, '');
+        const flags = rawFlags.includes('g') ? rawFlags : rawFlags + 'g';
+        const re = new RegExp(pat, flags);
+        const src = document.getElementById('rxSrc').value;
+        const hits = [];
+        let m;
+        while ((m = re.exec(src)) !== null) {
+          hits.push(m[0]);
+          if (m[0] === '') re.lastIndex++;
+          if (hits.length > 200) break;
+        }
+        setOut('rxOut', hits.length ? `Matches (${hits.length}):\n` + hits.join('\n') : 'No matches.');
+        markRecent('Regex');
+      } catch (e) {
+        setOut('rxOut', 'Regex error: ' + e.message, true);
+      }
+    }
+
+    function runB64(enc) {
+      try {
+        const val = document.getElementById('b64Src').value;
+        if (enc) {
+          const bytes = new TextEncoder().encode(val);
+          let bin = '';
+          bytes.forEach(b => { bin += String.fromCharCode(b); });
+          setOut('b64Out', btoa(bin));
+        } else {
+          const clean = val.trim();
+          const bin = atob(clean);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          setOut('b64Out', new TextDecoder().decode(bytes));
+        }
+        markRecent('Base64');
+      } catch (e) {
+        setOut('b64Out', 'Invalid input for Base64.', true);
+      }
+    }
+
+    function runUrl(enc) {
+      try {
+        const val = document.getElementById('urlSrc').value;
+        setOut('urlOut', enc ? encodeURIComponent(val) : decodeURIComponent(val));
+        markRecent('URL');
+      } catch (e) {
+        setOut('urlOut', 'Invalid URL encoding.', true);
+      }
+    }
+
+    function runCnt() {
+      const raw = document.getElementById('cntSrc').value;
+      const trim = raw.trim();
+      const words = trim ? trim.split(/\s+/).length : 0;
+      const lines = raw ? raw.split(/\r?\n/).length : 0;
+      const mins = words ? Math.max(1, Math.ceil(words / 200)) : 0;
+      setOut('cntOut', `Words: ${words} | Chars: ${raw.length} | Lines: ${lines} | ~${mins} min`);
+    }
+
+    function runCase(mode) {
+      const s = document.getElementById('csSrc').value;
+      let res = s;
+      if (mode === 'u') res = s.toUpperCase();
+      if (mode === 'l') res = s.toLowerCase();
+      if (mode === 't') res = s.toLowerCase().replace(/\b\w/g, ch => ch.toUpperCase());
+      setOut('csOut', res);
+      markRecent('Case');
+    }
+
+    function runSlug() {
+      const s = document.getElementById('slugSrc').value.toLowerCase().trim();
+      const slug = s.replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
+      setOut('slugOut', slug);
+      if (slug) markRecent('Slug');
+    }
+
+    function syncCol(val) {
+      let hex = val.trim();
+      if (!hex.startsWith('#')) hex = '#' + hex;
+      if (/^#[0-9a-fA-F]{6}$/.test(hex)) {
+        const r = parseInt(hex.slice(1, 3), 16);
+        const g = parseInt(hex.slice(3, 5), 16);
+        const b = parseInt(hex.slice(5, 7), 16);
+        document.getElementById('colPick').value = hex.toLowerCase();
+        document.getElementById('colHex').value = hex.toUpperCase();
+        document.getElementById('colBox').style.background = hex;
+        setOut('colOut', `HEX: ${hex.toUpperCase()} | RGB: rgb(${r}, ${g}, ${b})`);
+      }
+    }
+
+    function runQr() {
+      const q = document.getElementById('qrSrc').value.trim();
       const img = document.getElementById('qrImg');
-      img.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${text}`;
-      img.style.display = 'block';
+      if (!q) return;
+      img.onload = () => { img.style.display = 'block'; markRecent('QR'); };
+      img.onerror = () => { img.style.display = 'none'; toast('QR service unavailable'); };
+      img.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(q)}`;
     }
 
-    function speakText() {
-      const txt = document.getElementById('ttsInput').value.trim();
-      if (!txt) return;
-      const msg = new SpeechSynthesisUtterance(txt);
-      window.speechSynthesis.speak(msg);
+    function runTts() {
+      const txt = document.getElementById('ttsSrc').value.trim();
+      if (!txt || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(new SpeechSynthesisUtterance(txt));
+        markRecent('TTS');
+      } catch (e) {
+        toast('Speech not supported');
+      }
+    }
+
+    function stopTts() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     }
   </script>
 </body>
